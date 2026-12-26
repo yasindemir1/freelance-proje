@@ -1,0 +1,62 @@
+﻿@model List<test01.Models.Ihale>
+
+@{
+    ViewData["Title"] = "İhale Listesi";
+}
+
+@{
+    var kullaniciAd = Context.Session.GetString("kullaniciAd");
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <span>Hoş geldiniz, <strong>@kullaniciAd</strong></span>
+    
+    <form asp-controller="kullaniciGiris" asp-action="Cikis" method="post" class="m-0">
+        <button type="submit" class="btn btn-outline-danger btn-sm">Çıkış Yap</button>
+    </form>
+</div>
+
+
+
+<a asp-action="teklifyonetimi" class="btn btn-outline-primary">Teklif Yönetimi</a>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>İhaleler</h2>
+        <a asp-action="ekle" class="btn btn-primary">+ Yeni İhale Ekle</a>
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Başlık</th>
+                <th>Açıklama</th>
+                <th>Bütçe</th>
+                <th>Son Teklif Tarihi</th>
+                <th>Durum</th>
+                <th style="width: 180px;">İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.BASLİK</td>
+                    <td>@item.ACİKLAMA</td>
+                    <td>@item.BUTCE.ToString("N2") TL</td>
+                    <td>@item.SONTEKLİFTARİHİ.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@item.DURUM</td>
+                    <td>
+                        <a asp-action="guncelle" asp-route-id="@item.ID" class="btn btn-sm btn-warning">Düzenle</a>
+
+                        <form asp-action="sil" asp-route-id="@item.ID" method="post" class="d-inline"
+                              onsubmit="return confirm('Bu ihaleyi silmek istediğine emin misin?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                        </form>
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

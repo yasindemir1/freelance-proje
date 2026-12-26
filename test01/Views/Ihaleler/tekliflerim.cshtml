@@ -1,0 +1,48 @@
+﻿@model List<test01.Models.Teklif>
+
+@{
+    ViewData["Title"] = "Tekliflerim";
+}
+
+<h3>Teklif Durumlarım</h3>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Kullanıcı adı</th>
+            <th>İhale ID</th>
+            <th>Teklif Tutarı</th>
+            <th>Tarih</th>
+            <th>Durum</th>
+            <th>İşlem</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.KullaniciAd</td>
+                <td>@item.IhaleId</td>
+                <td>@item.TeklifTutari.ToString("N2") TL</td>
+                <td>@item.Tarih.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@item.Durum</td>
+
+                <td>
+                    @if (item.Durum == "Onaylandı")
+                    {
+                        <span class="badge bg-success">Onaylandı</span>
+                    }
+                    else if (item.Durum == "Reddedildi")
+                    {
+                        <span class="badge bg-danger">Reddedildi</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">Bekliyor</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

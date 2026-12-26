@@ -1,0 +1,58 @@
+﻿@model List<test01.Models.Teklif>
+
+@{
+    ViewData["Title"] = "Teklif Yönetimi";
+}
+
+<h3>Gelen Teklifler (Admin Onayı)</h3>
+
+
+    
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Kullanıcı adı</th>
+            <th>İhale ID</th>
+            <th>Teklif Tutarı</th>
+            <th>Tarih</th>
+            <th>Durum</th>
+            <th>İşlem</th>
+
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.KullaniciAd</td>
+                <td>@item.IhaleId</td>
+                <td>@item.TeklifTutari.ToString("N2") TL</td>
+                <td>@item.Tarih.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@item.Durum</td>
+                <td>
+                    @if (item.Durum == "Bekliyor")
+                    {
+                        <form asp-action="TeklifDurumGuncelle" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <input type="hidden" name="durum" value="Onaylandı" />
+                            <button type="submit" class="btn btn-sm btn-success">Onayla</button>
+                        </form>
+
+                        <form asp-action="TeklifDurumGuncelle" asp-controller="Ihaleler" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <input type="hidden" name="durum" value="Reddedildi" />
+                            <button type="submit" class="btn btn-sm btn-danger">Reddet</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span>İşlem tamamlandı</span>
+                    }
+                </td>
+                
+            </tr>
+        }
+    </tbody>
+</table>

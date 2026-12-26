@@ -1,0 +1,46 @@
+﻿@model test01.Models.Ihale
+
+@{
+    ViewData["Title"] = "İhale Güncelle";
+}
+
+<div class="container mt-4">
+    <h2>İhale Güncelle</h2>
+    <hr />
+
+    <form asp-action="guncelle" method="post">
+        <input type="hidden" asp-for="ID" />
+
+        <div class="mb-3">
+            <label class="form-label">İhale Başlığı</label>
+            <input asp-for="BASLİK" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Açıklama</label>
+            <textarea asp-for="ACİKLAMA" class="form-control" rows="4" required></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Tahmini Bütçe (TL)</label>
+            <input asp-for="BUTCE" type="number" step="0.01" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Son Teklif Tarihi</label>
+            <input asp-for="SONTEKLİFTARİHİ" type="datetime-local" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Durum</label>
+            <select asp-for="DURUM" class="form-select">
+                <option value="Acik">Acik</option>
+                <option value="Kapali">Kapali</option>
+                <option value="Iptal">Iptal</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Güncelle</button>
+        <a asp-action="Index" class="btn btn-secondary">İptal</a>
+    </form>
+</div>

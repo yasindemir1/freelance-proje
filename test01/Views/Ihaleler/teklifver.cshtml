@@ -1,0 +1,59 @@
+﻿@model List<test01.Models.Ihale>
+
+@{
+    ViewData["Title"] = "İhale Listesi";
+}
+
+@{
+    var kullaniciAd = Context.Session.GetString("KullaniciAd");
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <span>Hoş geldin <strong>@kullaniciAd</strong></span> 
+
+    <form asp-controller="kullaniciGiris" asp-action="Cikis" method="post" class="m-0">
+        <button type="submit" class="btn btn-outline-danger btn-sm">Çıkış Yap</button>
+    </form>
+</div>
+
+<a asp-controller="Ihaleler" asp-action="tekliflerim" class="btn btn-outline-primary">Tekliflerim</a>
+
+<td class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>İhaleler</h2>
+      
+    </div>
+
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Başlık</th>
+                <th>Açıklama</th>
+                <th>Bütçe</th>
+                <th>Son Teklif Tarihi</th>
+                <th>Durum</th>
+
+                <p class="text-end">
+                    <a asp-action="teklifekle" class="btn btn-primary"> teklif ver</a>
+                </p>
+
+            </tr>
+
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.BASLİK</td>
+                    <td>@item.ACİKLAMA</td>
+                    <td>@item.BUTCE.ToString("N2") TL</td>
+                    <td>@item.SONTEKLİFTARİHİ.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@item.BUTCE</td>
+                
+                </tr>
+             
+            }
+        </tbody>
+    </table>
+</div>

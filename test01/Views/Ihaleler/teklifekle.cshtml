@@ -1,0 +1,32 @@
+﻿@model test01.Models.Ihale
+
+
+@{
+    ViewData["Title"] = "Yeni teklif Ekle";
+}
+<div class="container mt-4">
+    <h2>Yeni teklif Ekle</h2>
+    <hr />
+
+    <form asp-action="Ihaleteklifekle" asp-controller="Ihaleler" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label class="form-label">İhale Seçin</label>
+            <select name="ihaleId" class="form-select" required>
+                <option value="">-- İhale Seçiniz --</option>
+                @foreach (var item in (SelectList)ViewBag.Ihaleler)
+                {
+                    <option value="@item.Value">@item.Text</option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Teklif Tutarı (TL)</label>
+            <input type="number" name="teklifTutari" step="0.01" min="0.01" class="form-control" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Kaydet</button>
+    </form>
+</div>

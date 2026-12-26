@@ -1,0 +1,36 @@
+﻿@model test01.Models.Ihale
+
+@{
+    ViewData["Title"] = "Yeni İhale Ekle";
+}
+
+<div class="container mt-4">
+    <h2>Yeni İhale Ekle</h2>
+    <hr />
+
+    <form asp-action="ekle" method="post">
+        <div class="b1">
+            <label class="form-label">İhale Başlığı</label>
+            <input asp-for="BASLİK" class="form-control" required />
+        </div>
+
+        <div class="b2">
+            <label class="form-label">Açıklama</label>
+            <textarea asp-for="ACİKLAMA" class="form-control" rows="4" required></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Tahmini Bütçe (TL)</label>
+            <input asp-for="BUTCE" type="number" step="0.01" class="form-control" required />
+        </div>
+
+        <div class="b3">
+            <label class="form-label">Son Teklif Tarihi</label>
+            <input asp-for="SONTEKLİFTARİHİ" type="datetime-local" class="form-control" required />
+        </div>
+
+        <button type="submit" class="btn btn-success">Kaydet</button>
+        <a asp-action="Index" class="btn btn-secondary">İptal</a>
+
+    </form>
+</div>

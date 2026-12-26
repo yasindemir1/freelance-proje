@@ -1,0 +1,8 @@
+﻿CREATE TABLE dbo.Teklifler (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    IhaleId INT NOT NULL,
+    KullaniciAd NVARCHAR(100) NOT NULL,
+    TeklifTutari DECIMAL(18,2) NOT NULL,
+    Durum NVARCHAR(20) NOT NULL DEFAULT 'Bekliyor',
+    Tarih DATETIME NOT NULL DEFAULT GETDATE()
+);

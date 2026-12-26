@@ -1,0 +1,34 @@
+﻿@model test01.Models.kullanici
+
+@{
+    ViewData["Title"] = "Giriş / Kayıt";
+}
+
+<h2>Giriş / Kayıt</h2>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+
+@if (ViewBag.Hata != null)
+{
+    <div class="alert alert-danger">@ViewBag.Hata</div>
+}
+
+<form asp-action="giris" asp-controller="kullaniciGiris" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label asp-for="kullaniciAd" class="form-label">Kullanıcı Adı</label>
+        <input asp-for="kullaniciAd" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="sifre" class="form-label">Şifre</label>
+        <input asp-for="sifre" type="password" class="form-control" required />
+    </div>
+
+    <button type="submit" name="islem" value="giris" class="btn btn-primary">Giriş</button>
+    <button type="submit" name="islem" value="kayit" class="btn btn-success">Kayıt</button>
+</form>
